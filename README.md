@@ -1,23 +1,18 @@
 <div align="center">
 
 # RecoverIQ
+### by Trailmark
 
 ### One case. One trail. Full visibility.
 
 **An AI-assisted, mobile-first debt-collections platform for Indian banks and NBFCs.**
 Risk-scored queues, field and digital recovery, gateway-confirmed payments and a tamper-evident audit trail, in one shared case record.
 
-### 🔗 **[trailmark-ai.netlify.app](https://trailmark-ai.netlify.app)**
+### **[trailmark-ai.netlify.app](https://trailmark-ai.netlify.app)**
 
-![Status](https://img.shields.io/badge/status-hackathon_prototype-E5482D?style=flat-square)
-![React](https://img.shields.io/badge/React-18-14181A?style=flat-square&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-2B4C7E?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-CSS-0F766E?style=flat-square&logo=tailwindcss&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-C98A1B?style=flat-square)
+`Hackathon prototype` · `React 18` · `TypeScript` · `Tailwind CSS` · `Deployed on Netlify`
 
-[**Live Demo**]([LIVE_DEMO_URL]) · [**Walkthrough Video**]([VIDEO_URL]) · [**Report a Bug**]([REPO_URL]/issues)
-
-![RecoverIQ hero](./docs/screenshots/hero.png)
+[**Open Live Demo**](https://trailmark-ai.netlify.app)
 
 </div>
 
@@ -29,20 +24,18 @@ Risk-scored queues, field and digital recovery, gateway-confirmed payments and a
 2. [The Solution](#the-solution)
 3. [Feature Highlights](#feature-highlights)
 4. [Problem Statement Coverage](#problem-statement-coverage)
-5. [Screenshots](#screenshots)
-6. [Live Demo Guide](#live-demo-guide)
-7. [Architecture](#architecture)
-8. [Business Rules Engine](#business-rules-engine)
-9. [Tech Stack](#tech-stack)
-10. [Project Structure](#project-structure)
-11. [Getting Started](#getting-started)
-12. [Design System](#design-system)
-13. [Security, Privacy & Compliance](#security-privacy--compliance)
-14. [Scaling Path](#scaling-path)
-15. [Roadmap](#roadmap)
-16. [Team](#team)
-17. [Disclaimer](#disclaimer)
-18. [License](#license)
+5. [Live Demo Guide](#live-demo-guide)
+6. [Architecture](#architecture)
+7. [Business Rules Engine](#business-rules-engine)
+8. [Tech Stack](#tech-stack)
+9. [Project Structure](#project-structure)
+10. [Getting Started](#getting-started)
+11. [Design System](#design-system)
+12. [Security, Privacy and Compliance](#security-privacy-and-compliance)
+13. [Scaling Path](#scaling-path)
+14. [Roadmap](#roadmap)
+15. [Team](#team)
+16. [Disclaimer](#disclaimer)
 
 ---
 
@@ -74,10 +67,10 @@ RecoverIQ keeps **one shared case record per delinquent account**. The case belo
 
 ### Case Intelligence
 - **Exactly one case per account.** Import is idempotent, and duplicates are reported rather than created
-- **Explainable risk score (0–100).** The Score Strip shows signed factor contributions, e.g. `+18 DPD 92 days`, `+12 two broken promises`, `−7 last EMI paid on time`
+- **Explainable risk score (0-100).** The Score Strip shows signed factor contributions, e.g. `+18 DPD 92 days`, `+12 two broken promises`, `-7 last EMI paid on time`
 - **Automatic channel routing.** High-risk goes to Field and low-risk to Digital, with a configurable threshold and logged manager overrides
 - **Smart allocation** by pin-code cluster and DPD bucket, weighted by agent performance and workload, with a *Balance workload* before/after preview
-- **Configurable default classification.** The default rule is missed EMIs ≥ 3 or DPD ≥ 90, with a live "n cases would change" preview
+- **Configurable default classification.** The default rule is missed EMIs >= 3 or DPD >= 90, with a live "n cases would change" preview
 
 ### Field and Digital Engagement
 - **Agent mobile app** with a prioritised worklist, full case history, and call and visit logs
@@ -87,7 +80,7 @@ RecoverIQ keeps **one shared case record per delinquent account**. The case belo
 - **Digital nudges** (SMS, WhatsApp, email) in English, Hindi and Marathi with frequency caps and quiet hours. Blocked sends are shown with the reason
 
 ### Payments You Can Trust
-- State machine: `INITIATED → PENDING_GATEWAY → CONFIRMED | FAILED`
+- State machine: `INITIATED -> PENDING_GATEWAY -> CONFIRMED | FAILED`
 - A case is marked **Paid only after gateway confirmation**
 - Idempotency keys, plus a *Fire duplicate webhook* demo control that proves there is no double posting
 - Instant digital receipt on confirmation
@@ -99,7 +92,7 @@ RecoverIQ keeps **one shared case record per delinquent account**. The case belo
 
 ### Visibility, Motivation and Learning
 - **Role-restricted dashboards:** collection rate, ageing, cost per recovery, agent performance, live field activity
-- **India sentiment map** (state → city → borrower) driven by borrower notes and outcomes
+- **India sentiment map** (state, city, borrower) driven by borrower notes and outcomes
 - **Agent leaderboard** computed only from real seeded outcomes, with a visible methodology note and no fabricated ranks
 - **Explainable learning loop.** Outcomes generate *suggested* weight changes, managers approve or reject them in **Model Review**, and nothing changes silently
 
@@ -115,48 +108,30 @@ RecoverIQ keeps **one shared case record per delinquent account**. The case belo
 
 | PS Requirement | Where to see it |
 |---|---|
-| Case Intake, one case per account, no duplicates | Console → Intake (import wizard with duplicate report) |
+| Case Intake, one case per account, no duplicates | Console: Intake (import wizard with duplicate report) |
 | Risk Scoring with reasons, ranked queue | Score Strip on every case, Case Explorer |
 | Channel Decision (Field vs Digital) | Case sheet, Rules and Model |
 | Case Allocation by pin code and DPD, reassignment, workload balance | Manager Command Centre |
 | Agent Mobile App (worklist, history, call and visit log) | `/app/agent` |
-| Visit and Location Tracking (time and GPS stamp) | Agent → Check-in, Manager live map |
+| Visit and Location Tracking (time and GPS stamp) | Agent: Check-in, Manager live map |
 | Digital Nudges with frequency caps and quiet hours | Case Trail, Rules and Model |
-| Payment Collection and Confirmation, no double posting | Agent → Collect, duplicate-webhook demo |
-| Promise-to-Pay and Escalation | Manager → PTP board |
-| Manager and Executive Dashboards | Console → Executive Overview |
-| Offline Capability | Agent → Offline toggle and Sync Pill |
+| Payment Collection and Confirmation, no double posting | Agent: Collect, duplicate-webhook demo |
+| Promise-to-Pay and Escalation | Manager: PTP board |
+| Manager and Executive Dashboards | Console: Executive Overview |
+| Offline Capability | Agent: Offline toggle and Sync Pill |
 | Simple Permissions with masked data | Role switcher and Reveal flow |
-| Audit and Compliance | Console → Compliance and Audit |
-| Default Classification (configurable) | Console → Rules and Model |
-| City and State Sentiment View | Executive Overview → India map |
-| Borrower Note Capture (typed or voice, multilingual) | Agent → Borrower Note |
-| Agent Motivation (leaderboard, no fabricated ranks) | Agent → Leaderboard |
-| Learning Loop (explainable, manager-reviewed) | Console → Model Review |
-
----
-
-## Screenshots
-
-| Marketing Site | Executive Overview |
-|---|---|
-| ![Landing](./docs/screenshots/landing.png) | ![Executive](./docs/screenshots/executive.png) |
-
-| Agent App | Case Trail |
-|---|---|
-| ![Agent](./docs/screenshots/agent.png) | ![Trail](./docs/screenshots/case-trail.png) |
-
-| Manager Command Centre | Compliance and Audit |
-|---|---|
-| ![Manager](./docs/screenshots/manager.png) | ![Audit](./docs/screenshots/audit.png) |
-
-> Add 1440px desktop and 390px mobile screenshots to `/docs/screenshots`.
+| Audit and Compliance | Console: Compliance and Audit |
+| Default Classification (configurable) | Console: Rules and Model |
+| City and State Sentiment View | Executive Overview: India map |
+| Borrower Note Capture (typed or voice, multilingual) | Agent: Borrower Note |
+| Agent Motivation (leaderboard, no fabricated ranks) | Agent: Leaderboard |
+| Learning Loop (explainable, manager-reviewed) | Console: Model Review |
 
 ---
 
 ## Live Demo Guide
 
-Open the [live demo]([LIVE_DEMO_URL]) and use the **role switcher** in the top bar. Press `?` for the in-app guide.
+Open the [live demo](https://trailmark-ai.netlify.app) and use the **role switcher** in the top bar. Press `?` for the in-app guide.
 
 **Golden path (about 90 seconds):**
 
@@ -167,6 +142,8 @@ Open the [live demo]([LIVE_DEMO_URL]) and use the **role switcher** in the top b
 5. **Gateway confirms** (simulated), the case flips to *Paid* and a receipt is generated
 6. **Duplicate webhook** is fired and there is no double posting
 7. **Auditor** clicks *Verify audit chain* and it passes
+
+> Voice notes use the browser's Web Speech API, which works best in Chrome or Edge.
 
 ---
 
@@ -214,8 +191,8 @@ flowchart LR
 
 | Rule | Default | Configurable |
 |---|---|---|
-| Field vs Digital threshold | Score ≥ 60 → Field | Yes |
-| Default classification | Missed EMIs ≥ 3 **or** DPD ≥ 90 | Yes (with live preview) |
+| Field vs Digital threshold | Score >= 60 goes to Field | Yes |
+| Default classification | Missed EMIs >= 3 **or** DPD >= 90 | Yes (with live preview) |
 | Nudge frequency cap | 3 per week per case | Yes |
 | Quiet hours | No contact before 08:00 or after 19:00 IST | Yes |
 | Check-in geofence | 200 m from registered address | Yes |
@@ -227,8 +204,8 @@ flowchart LR
 **Payment state machine**
 
 ```
-INITIATED → PENDING_GATEWAY → CONFIRMED
-                           ↘ FAILED
+INITIATED -> PENDING_GATEWAY -> CONFIRMED
+                             \-> FAILED
 ```
 
 Balance and status change **only** on a gateway-confirmed event. Duplicate events are ignored via idempotency keys.
@@ -243,12 +220,13 @@ Balance and status change **only** on a gateway-confirmed event. Duplicate event
 | Styling | Tailwind CSS with CSS-variable design tokens |
 | State | Zustand |
 | Routing | React Router |
-| Motion | Framer Motion (`motion`), reduced-motion aware |
+| Motion | Framer Motion, reduced-motion aware |
 | Charts | Recharts, heavily restyled |
 | Icons | Lucide (1.5px stroke) |
 | Voice | Web Speech API (en-IN, hi-IN, mr-IN) with a typed fallback |
 | Data | Deterministic seeded generator (fixed PRNG seed), no backend |
 | Fonts | Newsreader, Instrument Sans, JetBrains Mono |
+| Hosting | Netlify |
 
 ---
 
@@ -257,8 +235,6 @@ Balance and status change **only** on a gateway-confirmed event. Duplicate event
 ```
 recoveriq/
 ├── public/
-├── docs/
-│   └── screenshots/
 ├── src/
 │   ├── domain/          # Pure business logic (scoring, routing, payments, audit)
 │   ├── data/            # Seed generator and fixtures
@@ -285,8 +261,8 @@ recoveriq/
 **Prerequisites:** Node.js 18+ and npm (or pnpm/yarn).
 
 ```bash
-# 1. Clone
-git clone [REPO_URL]
+# 1. Clone (replace with this repository's URL)
+git clone <your-repo-url>
 cd recoveriq
 
 # 2. Install
@@ -314,7 +290,7 @@ npm run lint       # Lint
 
 ## Design System
 
-**Direction: "Ledger & Signal".** A premium financial ledger crossed with an operations control room: calm, dense, typographic and trustworthy.
+**Direction: "Ledger and Signal".** A premium financial ledger crossed with an operations control room: calm, dense, typographic and trustworthy.
 
 **Colour has one job each**
 
@@ -326,7 +302,7 @@ npm run lint       # Lint
 | Ink-blue | `#2B4C7E` | Digital channel, info |
 | Paper / Ink | `#F4F1EA` / `#14181A` | Light theme base |
 
-**Signature components:** Case Trail · Score Strip · Ageing Ribbon · Channel Glyph · Sync Pill · Hex-tile India Map
+**Signature components:** Case Trail, Score Strip, Ageing Ribbon, Channel Glyph, Sync Pill, Hex-tile India Map
 
 **Rules we hold ourselves to:** no gradients on text, no glassmorphism, no emoji, 1px hairline borders, small radii, direct-labelled charts and motion only where it explains state.
 
@@ -377,22 +353,16 @@ The domain engine is framework-independent, so it moves into a backend service w
 
 **[TEAM NAME]**, built for **Quasar 5.0** at Vasantdada Patil Pratishthan's College of Engineering & Visual Arts.
 
-| Name | Role | Links |
-|---|---|---|
-| [Your Name] | [Role] | [GitHub](https://github.com/[handle]) · [LinkedIn]([url]) |
-| [Teammate] | [Role] | [GitHub](https://github.com/[handle]) |
+| Name | Role |
+|---|---|
+| [Your Name] | [Role] |
+| [Teammate] | [Role] |
 
 ---
 
 ## Disclaimer
 
-All borrower names, accounts, amounts and results in this repository are **synthetic and generated for demonstration**. Impact figures are **illustrative pilot projections**, not real client data. Payment and messaging flows are **simulated**.
-
----
-
-## License
-
-Released under the [MIT License](./LICENSE).
+All borrower names, accounts, amounts and results in this project are **synthetic and generated for demonstration**. Impact figures are **illustrative pilot projections**, not real client data. Payment and messaging flows are **simulated**.
 
 <div align="center">
 
