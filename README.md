@@ -7,6 +7,8 @@
 **An AI-assisted, mobile-first debt-collections platform for Indian banks and NBFCs.**
 Risk-scored queues, field and digital recovery, gateway-confirmed payments and a tamper-evident audit trail, in one shared case record.
 
+### 🔗 **[trailmark-ai.netlify.app](https://trailmark-ai.netlify.app)**
+
 ![Status](https://img.shields.io/badge/status-hackathon_prototype-E5482D?style=flat-square)
 ![React](https://img.shields.io/badge/React-18-14181A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-2B4C7E?style=flat-square&logo=typescript&logoColor=white)
