@@ -10,7 +10,14 @@ Risk-scored queues, field and digital recovery, gateway-confirmed payments and a
 
 ### **[trailmark-ai.netlify.app](https://trailmark-ai.netlify.app)**
 
-`Hackathon prototype` · `React 18` · `TypeScript` · `Tailwind CSS` · `Deployed on Netlify`
+![Status](https://img.shields.io/badge/status-hackathon_prototype-E5482D?style=flat-square)
+![Live](https://img.shields.io/badge/live_demo-netlify-0F766E?style=flat-square&logo=netlify&logoColor=white)
+![React](https://img.shields.io/badge/React-18-14181A?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-2B4C7E?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-CSS-0F766E?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-build-C98A1B?style=flat-square&logo=vite&logoColor=white)
+![Zustand](https://img.shields.io/badge/Zustand-state-E5482D?style=flat-square)
+![Offline](https://img.shields.io/badge/PWA-offline_ready-2B4C7E?style=flat-square)
 
 [**Open Live Demo**](https://trailmark-ai.netlify.app)
 
